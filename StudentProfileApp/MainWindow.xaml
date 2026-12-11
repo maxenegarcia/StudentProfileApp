@@ -1,0 +1,98 @@
+﻿<Window x:Class="StudentProfileApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StudentProfileApp"
+        mc:Ignorable="d"
+        Title="Student Portal Login"
+        Height="450"
+        Width="600"
+        MinWidth="400"
+        MinHeight="300"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RenderTransformOrigin="0.809,0.661">
+        <Grid.Background>
+            <ImageBrush ImageSource="/images 3.png"/>
+        </Grid.Background>
+
+        <Border x:Name="brdLoginCard"
+                MaxWidth="420"
+                Padding="25"
+                Background="#FFECECEC"
+                CornerRadius="12"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.ColumnSpan="2"
+                           Text="Student Portal Login"
+                           FontSize="25"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,25"/>
+
+                <Label Grid.Row="1"
+                       Content="Username:"
+                       VerticalAlignment="Center"/>
+
+                <TextBox x:Name="txtUsername"
+                         Grid.Row="1"
+                         Grid.Column="1"
+                         Margin="5,5,5,5"
+                         Padding="5"
+                         TextChanged="txtUsername_TextChanged"/>
+
+                <Label Grid.Row="2"
+                       Content="Password:"
+                       VerticalAlignment="Center"/>
+
+                <PasswordBox x:Name="pwdPassword"
+                             Grid.Row="2"
+                             Grid.Column="1"
+                             Margin="5"
+                             Padding="5"
+                             PasswordChanged="pwdPassword_PasswordChanged"/>
+
+                <CheckBox x:Name="chkRememberMe"
+                          Grid.Row="3"
+                          Grid.ColumnSpan="2"
+                          Content="Remember me"
+                          Margin="5,10"/>
+
+                <TextBlock x:Name="tbLoginStatus"
+                           Grid.Row="4"
+                           Grid.ColumnSpan="2"
+                           Foreground="Red"
+                           TextWrapping="Wrap"
+                           Margin="5"/>
+
+                <Button x:Name="btnLogin"
+                        Grid.Row="5"
+                        Grid.ColumnSpan="2"
+                        Content="Login"
+                        Width="100"
+                        Padding="8"
+                        HorizontalAlignment="Right"
+                        IsEnabled="False"
+                        Click="btnLogin_Click"/>
+
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
